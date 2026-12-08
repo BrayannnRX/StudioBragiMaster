@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Studio Bragi — Produção musical, gravação, edição vocal, mixagem, masterização e Master AI Pro.">
+  <title>Studio Bragi | Produção Musical &amp; Engenharia Sonora</title>
+<link rel="canonical" href="https://studiobragi.com.br/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Studio Bragi"><meta property="og:url" content="https://studiobragi.com.br/">
+<meta property="og:title" content="Studio Bragi | Produção Musical &amp; Engenharia Sonora"><meta property="og:description" content="Studio Bragi — Produção musical, gravação, edição vocal, mixagem, masterização e Master AI Pro.">
+<meta property="og:image" content="https://studiobragi.com.br/assets/emblema-bragi.webp">
+<script>if (location.pathname === '/index.html') location.replace('/' + location.search + location.hash);</script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #02030a;
+      --surface: #070a19;
+      --card: rgba(12, 17, 38, 0.68);
+      --border: rgba(99, 102, 241, 0.22);
+      --purple: #8b5cf6;
+      --purple-deep: #4c1d95;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Cursor Spotlight Interativo */
+    .cursor-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(37, 99, 235, 0.08) 40%, transparent 70%);
+      transition: opacity 0.3s ease;
+    }
+
+    @media (hover: none) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+
+    h1, h2, h3, .font-syne {
+      font-family: 'Syne', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Barra Lateral Fixa (Sidebar Rail Desktop) */
+    .side-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 78px;
+      z-index: 90;
+      background: rgba(4, 6, 16, 0.82);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+    }
+
+    .rail-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .rail-logo:hover {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .rail-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #02030a;
+    }
+
+    .rail-links {
+      display: flex;
+      flex-direction: row;
+      gap: 28px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rail-links a {
+      min-inline-size:44px; min-block-size:44px; display:grid;place-items:center;
+      transition: color 0.25s;
+    }
+
+    .rail-links a:hover {
+      color: var(--cyan);
+    }
+
+    .rail-wa {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transition: transform 0.25s;
+    }
+
+    .rail-wa:hover {
+      transform: scale(1.12);
+    }
+
+    /* Header Mobile */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      z-index: 95;
+      padding: 0 20px;
+      background: rgba(4, 6, 16, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Wrapper Principal compensando a Sidebar */
+    .main-stage {
+      margin-left: 78px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    /* Botões */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 60%, #0ea5e9 100%);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 35px rgba(124, 58, 237, 0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #e2e8f0;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* HERO CINEMATOGRÁFICO COM CANVAS DE ONDAS */
+    .hero-cinema {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 90px 0 60px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(124, 58, 237, 0.28), transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(37, 99, 235, 0.22), transparent 50%);
+    }
+
+    #audioCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-brand-lockup {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      max-width: min(92vw, 720px);
+      padding: 12px 18px;
+      border-radius: 24px;
+      background: rgba(10, 14, 32, 0.78);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      backdrop-filter: blur(14px);
+      margin-bottom: 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      animation: floatY 5s ease-in-out infinite;
+      box-sizing: border-box;
+    }
+    .hero-brand-lockup .lettering {
+      flex: 0 1 auto;
+      min-width: 0;
+      width: min(490px, 65vw);
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .hero-brand-lockup .lettering img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 105px;
+      object-fit: contain;
+    }
+    .hero-brand-lockup .emblem {
+      flex: 0 0 clamp(62px, 9vw, 98px);
+      width: clamp(62px, 9vw, 98px);
+      height: clamp(62px, 9vw, 98px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+      box-sizing: border-box;
+    }
+    .hero-brand-lockup .emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 480px) {
+      .hero-brand-lockup { gap: 8px; padding: 9px; max-width: 95vw; }
+      .hero-brand-lockup .lettering { width: min(66vw, 310px); }
+      .hero-brand-lockup .emblem { flex-basis: 56px; width: 56px; height: 56px; }
+    }
+
+    .hero-cinema h1 {
+      font-size: clamp(46px, 7.2vw, 94px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+
+    .hero-cinema h1 .stroke-word {
+      display: block;
+      background: linear-gradient(90deg, #c084fc 0%, #38bdf8 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-cinema p {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: #cbd5e1;
+      max-width: 660px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Faixa Letreiro Infinito (Marquee Animado) */
+    .marquee-strip {
+      position: relative;
+      z-index: 3;
+      padding: 18px 0;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.22), rgba(37, 99, 235, 0.25), rgba(124, 58, 237, 0.22));
+      border-block: 1px solid rgba(56, 189, 248, 0.28);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 42px;
+      animation: marqueeScroll 24s linear infinite;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e0e7ff;
+    }
+
+    .marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .marquee-track span::after {
+      content: "✦";
+      color: var(--cyan);
+    }
+
+    /* Seções e Revelação por Scroll */
+    section {
+      padding: 110px 0;
+      position: relative;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .sec-label::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    }
+
+    .sec-title {
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    /* Trilhas Interativas de Serviços (Lista Expandível Estilo Studio Console) */
+    .console-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .console-row {
+      display: grid;
+      grid-template-columns: 90px 1.1fr 1.3fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 32px 36px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .console-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--purple), var(--cyan));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .console-row:hover {
+      transform: translateX(10px);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(18, 25, 56, 0.88);
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.22);
+    }
+
+    .console-row:hover::before {
+      opacity: 1;
+    }
+
+    .track-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a855f7, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .console-row h3 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .console-row p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .track-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      white-space: nowrap;
+    }
+
+    /* Master AI Pro V5 — Painel Estúdio Futurista */
+    .master-deck {
+      border-radius: 32px;
+      padding: 54px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(124, 58, 237, 0.32), transparent 50%),
+        linear-gradient(135deg, #090d24 0%, #050714 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .master-deck h2 {
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 800;
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+
+    .master-deck p {
+      color: #cbd5e1;
+      font-size: 16.5px;
+      line-height: 1.75;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .spectrum-box {
+      background: rgba(3, 5, 14, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.1);
+    }
+
+    .spectrum-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 120px;
+      width: 100%;
+    }
+
+    .spectrum-bars i {
+      display: block;
+      width: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #38bdf8 0%, #8b5cf6 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+      animation: spectrumDance 1.1s ease-in-out infinite alternate;
+    }
+
+    .spectrum-bars i:nth-child(1) { height: 35%; animation-delay: 0.05s; }
+    .spectrum-bars i:nth-child(2) { height: 75%; animation-delay: 0.2s; }
+    .spectrum-bars i:nth-child(3) { height: 50%; animation-delay: 0.35s; }
+    .spectrum-bars i:nth-child(4) { height: 95%; animation-delay: 0.1s; }
+    .spectrum-bars i:nth-child(5) { height: 65%; animation-delay: 0.4s; }
+    .spectrum-bars i:nth-child(6) { height: 100%; animation-delay: 0.15s; }
+    .spectrum-bars i:nth-child(7) { height: 60%; animation-delay: 0.3s; }
+    .spectrum-bars i:nth-child(8) { height: 85%; animation-delay: 0.25s; }
+    .spectrum-bars i:nth-child(9) { height: 40%; animation-delay: 0.45s; }
+
+    /* Elenco & Vitrine Spotify em Split Assimétrico */
+    .artists-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .artist-box {
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .artist-box:hover {
+      transform: translateY(-8px);
+      border-color: var(--purple);
+      box-shadow: 0 24px 50px rgba(124, 58, 237, 0.25);
+    }
+
+    .artist-art {
+      height: 240px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.4), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(56, 189, 248, 0.3), transparent 50%),
+        #070a1c;
+    }
+
+    .artist-art span {
+      font-family: 'Syne', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.18);
+    }
+
+    .artist-details {
+      padding: 26px;
+    }
+
+    .artist-details small {
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .artist-details h3 {
+      font-size: 22px;
+      margin: 8px 0 10px;
+    }
+
+    .artist-details p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Vitrine de Lançamentos */
+    .release-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      padding: 52px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(14, 19, 44, 0.85), rgba(6, 9, 22, 0.95));
+      border: 1px solid var(--border);
+    }
+
+    .visual-collage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .collage-bg-lettering {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .collage-badge-harp {
+      position: absolute;
+      bottom: -10px;
+      right: -6px;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    .collage-badge-harp img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #02030a;
+    }
+
+    /* Contato Grid */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .c-card {
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .c-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      background: rgba(20, 29, 66, 0.85);
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.18);
+    }
+
+    .c-card .icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.2));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .c-card b {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+    }
+
+    .c-card small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 42px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Animações Keyframes */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes spectrumDance {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Acessibilidade: Movimento Reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-brand-lockup,
+      .marquee-track,
+      .spectrum-bars i {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Responsividade */
+    @media (max-width: 980px) {
+      .side-rail {
+        display: none;
+      }
+
+      .mobile-header {
+        display: flex;
+      }
+
+      .main-stage {
+        margin-left: 0;
+      }
+
+      .container {
+        width: min(1240px, calc(100% - 36px));
+      }
+
+      .console-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 26px;
+      }
+
+      .master-deck,
+      .release-split {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+      }
+
+      .artists-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-brand-lockup {
+        flex-direction: column;
+        border-radius: 24px;
+        padding: 14px;
+      }
+    }
+  
+    /* Retratos do elenco */
+    #artistas .artists-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #artistas .artist-box { grid-column: span 2; }
+    #artistas .artist-box:nth-child(4) { grid-column: 2 / span 2; }
+    #artistas .artist-art { height: auto; aspect-ratio: 1 / 1; background: #000; overflow: hidden; }
+    #artistas .artist-art img { width: 100%; height: 100%; object-fit: contain; }
+    #artistas .artist-details { text-align: center; }
+    @media (max-width: 980px) {
+      #artistas .artists-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #artistas .artist-box, #artistas .artist-box:nth-child(4) { grid-column: auto; }
+    }
+    @media (max-width: 560px) {
+      #artistas .artists-cards { grid-template-columns: 1fr; }
+    }
+
+    /* Painel Master AI compacto, abaixo do elenco */
+    #master { padding: 20px 0 64px; }
+    #master .master-deck { padding: 28px 32px; gap: 28px; border-radius: 24px; grid-template-columns: 1.4fr 0.6fr; }
+    #master .master-deck h2 { font-size: clamp(25px, 3vw, 36px); margin-bottom: 12px; }
+    #master .master-deck p { font-size: 15px; margin-bottom: 18px; }
+    #master .btn-primary { padding: 12px 20px; font-size: 14px; }
+    #master .spectrum-box { padding: 20px; gap: 14px; border-radius: 18px; }
+    #master .spectrum-bars { height: 70px; }
+    @media (max-width: 980px) { #master .master-deck { grid-template-columns: 1fr; padding: 24px; gap: 20px; } }
+  
+    #artistas .artists-cards:has(.artist-box:nth-child(6)) .artist-box:nth-child(4) { grid-column: span 2; }
+    @media (max-width: 980px) { #artistas .artists-cards:has(.artist-box:nth-child(6)) .artist-box:nth-child(4) { grid-column: auto; } }
+</style>
+<style>
+@media print { html, body { display: none !important; } }
+html.bragi-painel body { filter: blur(1.5px); }
+</style>
+<style>
+:focus-visible {outline:3px solid #72efff !important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+.mobile-menu {position:relative}
+.mobile-menu summary,.mobile-menu a{display:flex;align-items:center;min-height:44px;padding:0 14px}
+.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid var(--border);border-radius:12px;color:white}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu nav{position:absolute;right:0;top:calc(100% + 6px);min-width:13rem;max-height:65vh;overflow:auto;background:#101325;border:1px solid var(--border);border-radius:14px;padding:6px;box-shadow:0 12px 32px #0008}
+.mobile-menu a:focus-visible,.mobile-menu a:hover{background:#20213e}
+@media(max-width:980px){
+  html{scroll-padding-top:calc(78px + env(safe-area-inset-top))}
+  .mobile-header{padding:max(6px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));height:calc(64px + env(safe-area-inset-top))}
+  .mobile-header>a{min-height:44px}
+  .main-stage{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  .hero-cinema{min-height:100svh;padding-top:calc(88px + env(safe-area-inset-top))}
+  .hero-cinema h1{font-size:clamp(2.05rem,8.2vw,4.5rem)}
+  .hero-actions a,.btn-secondary,.btn-primary{min-height:44px;white-space:normal;text-align:center}
+  .sec-title{font-size:clamp(1.8rem,6.4vw,3.5rem);overflow-wrap:break-word}
+  .release-split>*,.console-row>*,.master-deck>*{min-width:0}
+  .footer-row{flex-wrap:wrap;gap:12px}
+}
+@media(max-width:479px){
+  .hero-actions{display:grid;gap:10px;justify-content:stretch}
+  .hero-brand-lockup{max-width:100%}
+  .console-row,#master .master-deck,.release-split{padding:20px}
+  .contact-cards a{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+</style>
+</head>
+<body>
+
+  <!-- Brilho Dinâmico que Segue o Mouse -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Barra Lateral Vertical Fixa (Desktop) -->
+  <aside class="side-rail">
+    <a class="rail-logo" href="#inicio" title="Studio Bragi">
+      <img src="/assets/emblema-bragi.webp" alt="Logo Studio Bragi">
+    </a>
+
+    <nav class="rail-links">
+      <a href="#servicos">Produção</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#lancamentos">Spotify</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a class="rail-wa" href="https://wa.me/5521987252542" target="_blank" rel="noopener" title="Falar no WhatsApp">
+      💬
+    </a>
+  </aside>
+
+  <!-- Cabeçalho Mobile -->
+  <header class="mobile-header">
+    <a href="#inicio" style="display:flex; align-items:center; gap:10px;">
+      <img src="/assets/emblema-bragi.webp" alt="Studio Bragi" style="width:38px; height:38px; border-radius:50%; border:1px solid var(--cyan);">
+      <strong class="font-syne" style="font-size:18px;">STUDIO BRAGI</strong>
+    </a>
+    <details class="mobile-menu"><summary>Menu</summary>
+      <nav aria-label="Navegação principal">
+        <a href="#servicos">Produção</a><a href="#artistas">Artistas</a>
+        <a href="#master">Master AI Pro</a><a href="#lancamentos">Spotify</a>
+        <a href="#contato">Contato</a><a href="https://wa.me/5521987252542" target="_blank" rel="noopener">WhatsApp</a>
+      </nav></details>
+  </header>
+
+  <main class="main-stage">
+    <!-- HERO COM VISUALIZADOR DE ONDAS EM TEMPO REAL (CANVAS) -->
+    <section class="hero-cinema" id="inicio">
+      <canvas id="audioCanvas"></canvas>
+
+      <div class="container hero-center">
+        <!-- Cápsula com os dois logotipos oficiais -->
+        <div class="hero-brand-lockup">
+          <div class="lettering">
+            <img src="/assets/letreiro-bragi.webp" srcset="/assets/letreiro-bragi-480.webp 480w, /assets/letreiro-bragi-960.webp 960w, /assets/letreiro-bragi.webp 2048w" sizes="(max-width: 560px) 70vw, 490px" alt="Lettering Studio Bragi">
+          </div>
+          <div class="emblem">
+            <img src="/assets/emblema-bragi.webp" alt="Emblema Harpa Studio Bragi">
+          </div>
+        </div>
+
+        <h1>
+          Sua música.
+          <span class="stroke-word">Sua identidade.</span>
+          Nosso som.
+        </h1>
+
+        <p>
+          Do primeiro acorde ao lançamento global: produza suas faixas com engenharia sonora de ponta, identidade autoral e tecnologia de masterização inteligente.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://wa.me/5521987252542" target="_blank" rel="noopener">
+            Quero produzir minha música ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa Letreiro Contínuo Animado -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Produção Musical</span>
+        <span>Gravação &amp; Edição Vocal</span>
+        <span>Mixagem Profissional</span>
+        <span>Master AI Pro V5</span>
+        <span>Sound Design &amp; Arranjos</span>
+        <span>Produção Musical</span>
+        <span>Gravação &amp; Edição Vocal</span>
+        <span>Mixagem Profissional</span>
+        <span>Master AI Pro V5</span>
+        <span>Sound Design &amp; Arranjos</span>
+      </div>
+    </div>
+
+    <!-- Serviços em Formato Console de Estúdio -->
+    <section id="servicos">
+      <div class="container reveal">
+        <div class="sec-label">O que fazemos</div>
+        <h2 class="sec-title">Seu som em outro nível.</h2>
+        <p style="color:var(--muted); max-width:560px; font-size:16px;">
+          Uma estrutura moderna pensada para valorizar cada detalhe da sua voz, arranjo e identidade artística.
+        </p>
+
+        <div class="console-list">
+          <article class="console-row">
+            <div class="track-num">01</div>
+            <h3>Produção musical</h3>
+            <p>Construção de arranjos exclusivos, beats, direção artística e desenvolvimento completo da identidade sonora da sua faixa.</p>
+            <span class="track-pill">Arranjos &amp; Direção</span>
+          </article>
+
+          <article class="console-row">
+            <div class="track-num">02</div>
+            <h3>Gravação e edição vocal</h3>
+            <p>Captação cristalina, alinhamento rítmico e afinação vocal natural para entregar uma interpretação firme e emocionante.</p>
+            <span class="track-pill">Captação &amp; Tuning</span>
+          </article>
+
+          <article class="console-row">
+            <div class="track-num">03</div>
+            <h3>Mixagem e masterização</h3>
+            <p>Equilíbrio tonal, profundidade estéreo e pressão sonora para sua música chegar competitiva às plataformas digitais.</p>
+            <span class="track-pill">Padrão Streaming</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Elenco de Artistas -->
+    <section id="artistas">
+      <div class="container reveal">
+        <div class="sec-label">Nosso elenco</div>
+        <h2 class="sec-title">Talentos que fazem barulho.</h2>
+        <p style="color:var(--muted); max-width:540px;">
+          Conheça os artistas que já passaram pelo Studio Bragi e descubra suas músicas e lançamentos.
+        </p>
+
+        <div class="artists-cards">
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/kindao.webp" alt="Kindão" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Kindão</h3>
+            </div>
+          </article>
+
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/michael.webp" alt="Michael" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Michael</h3>
+            </div>
+          </article>
+
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/joyce.webp" alt="Joyce" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Joyce</h3>
+            </div>
+          </article>
+
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/kanui.webp" alt="Kanui" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Kanui</h3>
+            </div>
+          </article>
+
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/cigano.webp" alt="Cigano" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Cigano</h3>
+            </div>
+          </article>
+
+          <article class="artist-box">
+            <div class="artist-art"><img src="/assets/nuylly.webp" alt="Nuylly" loading="lazy" decoding="async"></div>
+            <div class="artist-details">
+              <small>Artista Bragi</small>
+              <h3>Nuylly</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaque Master AI Pro V5 -->
+    <section id="master" style="padding-top:20px;">
+      <div class="container reveal">
+        <div class="master-deck">
+          <div>
+            <div class="sec-label">Ferramenta Exclusiva</div>
+            <h2>Master AI <span style="color:var(--cyan);">Pro V5</span></h2>
+            <p>
+              Seu ambiente de masterização inteligente em uma interface dedicada. Processe e finalize o áudio das suas músicas diretamente no estúdio digital da Bragi.
+            </p>
+            <a class="btn-primary" href="/master/">Abrir masterizador agora ↗</a>
+          </div>
+
+          <a href="/master/" class="spectrum-box" aria-label="Abrir Masterizador AI Pro V5">
+            <div class="spectrum-bars">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="font-syne" style="font-size:14px; font-weight:700; letter-spacing:0.12em; color:var(--cyan); text-transform:uppercase;">
+              Iniciar Engine de Áudio →
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine Spotify & Lançamentos -->
+    <section id="lancamentos" style="padding-top:20px;">
+      <div class="container reveal">
+        <div class="release-split">
+          <div class="visual-collage">
+            <div class="collage-bg-lettering">
+              <img src="/assets/letreiro-bragi.webp" srcset="/assets/letreiro-bragi-480.webp 480w, /assets/letreiro-bragi-960.webp 960w, /assets/letreiro-bragi.webp 2048w" sizes="(max-width: 560px) 70vw, 490px" alt="Letreiro Studio Bragi">
+            </div>
+            <div class="collage-badge-harp">
+              <img src="/assets/emblema-bragi.webp" alt="Selo Harpa Studio Bragi">
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-label">Vitrine de lançamentos</div>
+            <h2 class="sec-title">Ouça. Descubra. Compartilhe.</h2>
+            <p style="color:#cbd5e1; font-size:16px; line-height:1.75; margin-bottom:30px;">
+              Este espaço é dedicado aos singles, clipes e projetos produzidos no estúdio. Acompanhe o perfil oficial do Studio Bragi no Spotify e descubra nossos sons.
+            </p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="btn-primary" href="https://open.spotify.com/artist/2gAnxBMFIZUn90uCgJeQ1a?si=FipJOz6wTBCSPLVCaLAw9Q&utm_source=copy-link" target="_blank" rel="noopener">
+                Ouça no Spotify ↗
+              </a>
+              <a class="btn-secondary" href="https://www.youtube.com/@studiobragi" target="_blank" rel="noopener">
+                YouTube Oficial ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato & CTA Final -->
+    <section id="contato">
+      <div class="container reveal">
+        <div class="sec-label">Vamos criar juntos?</div>
+        <h2 class="sec-title">O próximo lançamento pode ser o seu.</h2>
+        <p style="color:var(--muted); max-width:580px; font-size:16px;">
+          Tem uma ideia, uma letra ou uma música pronta para ganhar vida? Entre em contato com o Studio Bragi e acompanhe nossas redes.
+        </p>
+
+        <div class="contact-cards">
+          <a class="c-card" href="https://wa.me/5521987252542" target="_blank" rel="noopener">
+            <div class="icon-wrap">💬</div>
+            <b>WhatsApp</b>
+            <small>(21) 98725-2542</small>
+          </a>
+
+          <a class="c-card" href="https://www.instagram.com/studiobragi/" target="_blank" rel="noopener">
+            <div class="icon-wrap">📸</div>
+            <b>Instagram</b>
+            <small>@studiobragi</small>
+          </a>
+
+          <a class="c-card" href="https://open.spotify.com/artist/2gAnxBMFIZUn90uCgJeQ1a?si=FipJOz6wTBCSPLVCaLAw9Q&utm_source=copy-link" target="_blank" rel="noopener">
+            <div class="icon-wrap">🎧</div>
+            <b>Spotify</b>
+            <small>Ouça o perfil oficial</small>
+          </a>
+
+          <a class="c-card" href="https://www.youtube.com/@studiobragi" target="_blank" rel="noopener">
+            <div class="icon-wrap">▶️</div>
+            <b>YouTube</b>
+            <small>@studiobragi</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <div class="container footer-row">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="/assets/emblema-bragi.webp" alt="Logo Studio Bragi" style="width:36px; height:36px; border-radius:50%; border:1px solid var(--purple);">
+          <strong class="font-syne" style="color:#fff;">STUDIO BRAGI</strong>
+        </div>
+        <div>Produção musical com identidade.</div>
+        <div>© 2026 Studio Bragi</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Scripts de Animação (Ondas Sonoras em Canvas, Spotlight e Scroll Reveal) -->
+  <script src="/index.protected.js"></script>
+<script src="/interface-guard.js"></script>
+</body>
+</html>

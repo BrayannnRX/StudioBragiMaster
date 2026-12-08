@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <title>Studio Bragi | Music Studio · Master AI Pro V5</title>
+<meta name="description" content="Masterização de áudio no navegador com análise de loudness, equalização e exportação WAV.">
+<link rel="canonical" href="https://studiobragi.com.br/master/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Studio Bragi"><meta property="og:url" content="https://studiobragi.com.br/master/">
+<meta property="og:title" content="Studio Bragi | Music Studio · Master AI Pro V5"><meta property="og:description" content="Masterização de áudio no navegador com análise de loudness, equalização e exportação WAV.">
+<meta property="og:image" content="https://studiobragi.com.br/assets/emblema-bragi.webp">
+<script>if (location.pathname === '/master/index.html') location.replace('/master/' + location.search + location.hash);</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -640,7 +648,7 @@ canvas,select,audio{max-width:100%}
 <body>
 <section id="bragi-login" aria-labelledby="bragi-login-title">
   <div class="bragi-login-card">
-    <img src="assets/emblema-bragi.webp" alt="Studio Bragi">
+    <img src="/assets/emblema-bragi.webp" alt="Studio Bragi">
     <h1 id="bragi-login-title">Entrar no Master</h1>
     <p>Use sua conta Google para acessar a masterização gratuita.</p>
     <div id="g_id_onload"
@@ -649,11 +657,11 @@ canvas,select,audio{max-width:100%}
     <div class="g_id_signin" data-type="standard"></div>
     <p id="bragi-login-status" role="status"></p>
     <noscript>Ative o JavaScript para entrar no Master.</noscript>
-    <nav><a href="privacidade.html">Privacidade</a><a href="index.html">Voltar ao Studio</a></nav>
+    <nav><a href="/privacidade/">Privacidade</a><a href="/">Voltar ao Studio</a></nav>
   </div>
 </section>
 <div id="bragi-master" hidden inert>
-<a id="return-home" href="index.html" aria-label="Voltar à página inicial">⌂ Voltar à Home</a>
+<a id="return-home" href="/" aria-label="Voltar à página inicial">⌂ Voltar à Home</a>
 <div class="shell">
   <header class="app-header" id="appHeader">
     <canvas id="headerPulseCanvas" aria-hidden="true"></canvas>
@@ -1064,12 +1072,12 @@ canvas,select,audio{max-width:100%}
       <span>STUDIO BRAGI · MUSIC STUDIO</span>
     </div>
     <div>MASTER AI PRO V5 · PROCESSAMENTO LOCAL 32-BIT FLOAT · LUFS / TRUE PEAK ESTIMADOS</div>
-  <p><a href="privacidade.html">Privacidade</a></p>
+  <p><a href="/privacidade/">Privacidade</a></p>
   </footer>
 </div>
 
 </div>
-<script src="master.protected.js"></script>
-<script src="interface-guard.js"></script>
+<script src="/master.protected.js"></script>
+<script src="/interface-guard.js"></script>
 </body>
 </html>
